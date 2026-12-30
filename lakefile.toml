@@ -1,0 +1,26 @@
+name = "CausalModels"
+version = "0.1.0"
+description = "Structural causal models, interventions and identifiability"
+keywords = ["causality", "structural equations", "identifiability"]
+homepage = "https://github.com/moenarch-research/causal-models"
+license = "Apache-2.0"
+licenseFiles = ["LICENSE"]
+defaultTargets = ["CausalModels"]
+testDriver = "CausalModelsTest"
+lintDriver = "batteries/runLinter"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[[lean_lib]]
+name = "CausalModels"
+
+[[lean_lib]]
+name = "CausalModelsTest"
+globs = ["CausalModelsTest.+"]
