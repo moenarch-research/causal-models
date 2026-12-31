@@ -4,6 +4,8 @@
 
 Structural causal models in Lean 4, on top of Mathlib.
 
+**[Tour with examples](https://moenarch-research.github.io/causal-models/)** · [all definitions and theorems](https://moenarch-research.github.io/causal-models/reference/)
+
 ## Contents
 
 | Module | What it covers |
@@ -35,6 +37,15 @@ Then `import CausalModels`, or a single module. Version 0.1.0 is built with Lean
 
 Models are recursive: cyclic systems of equations are excluded. The do-calculus, d-separation and estimation from samples are missing.
 
+## Related work
+
+* [Causal-Inference-Lean](https://github.com/adamrsophie/Causal-Inference-Lean) has finite structural causal models with counterfactuals, twin networks and actual causes, the three rules of the do-calculus, and the back-door and front-door formulas.
+* [CausalSmith](https://github.com/Jiyuan-Tan/CausalSmith) contains the library Causalean: structural causal models with general measures, the first rule of the do-calculus and restricted forms of the other two, identification, and estimation from samples.
+* [formal-papers](https://github.com/google-deepmind/formal-papers), a large collection of formalised papers, has recursive structural causal models with their unique solutions and with interventions, and examples which show that observations do not determine the effects of interventions, nor these the counterfactuals. [formal-papers-2026](https://github.com/google-deepmind/formal-papers-2026) contains several definitions of actual cause (arXiv:2601.00507).
+* [open-causal-science](https://github.com/snu-causality-lab/open-causal-science) collects results from papers on causal inference and causal discovery.
+
+These projects cover much more than this library, which has only the basic definitions. Its notion of identification is stated for any class of models and any kind of observation, with a criterion for the further tests that help.
+
 ## Checks
 
 CI builds the library with warnings as errors, runs the Batteries linters, and replays the proofs with `leanchecker`. A test makes sure that every declaration uses at most Lean’s standard axioms `propext`, `Classical.choice` and `Quot.sound`, so there is no `sorry`.
@@ -50,6 +61,10 @@ lake test
 lake lint
 lake check --paranoid # slow, needs bubblewrap
 ```
+
+## References
+
+* J. Pearl, *Causality*, 2nd ed., Cambridge University Press, 2009
 
 ## Origin
 
