@@ -40,6 +40,8 @@ def binary (root : Bool) (rootEq : U → Bool) (childEq : U → Bool → Bool) :
   equation := fun v u parents =>
     if h : v = root then rootEq u else childEq u (parents ⟨root, rfl, h⟩)
 
+/-- The value of the root after an intervention: the value that it is set to, or else that of its
+equation. -/
 theorem binary_root (root : Bool) (f : U → Bool) (g : U → Bool → Bool)
     (u : U) (s : Setting Bool Bool) :
     (binary root f g).response u s root = (s root).getD (f u) := by
@@ -47,6 +49,8 @@ theorem binary_root (root : Bool) (f : U → Bool) (g : U → Bool → Bool)
   | none => simpa [binary, h] using (binary root f g).response_unforced u h
   | some b => simpa [h] using (binary root f g).response_forced u h
 
+/-- The value of the child after an intervention: the value that it is set to, or else that of its
+equation at the new value of the root. -/
 theorem binary_child (root child : Bool) (ne : child ≠ root)
     (f : U → Bool) (g : U → Bool → Bool) (u : U) (s : Setting Bool Bool) :
     (binary root f g).response u s child = (s child).getD (g u ((s root).getD (f u))) := by
@@ -128,6 +132,8 @@ private theorem confounded_response (u : Context) (s : Setting Bool Bool) :
 noncomputable def observational (m : Model Bool Context Bool) : PMF (Bool × Bool) :=
   m.responseLaw (fun _ => none) contextLaw observe
 
+/-- In the model in which `X` causes `Y` each pair of equal values has the probability 3/8 and each
+pair of different values 1/8. -/
 theorem forward_observational (x y : Bool) :
     observational forward (x, y) = if x = y then fraction 3 8 else fraction 1 8 := by
   classical
@@ -182,6 +188,8 @@ noncomputable def observedYGivenX (m : Model Bool Context Bool) : ℝ≥0∞ :=
   observational m (true, true) /
     (observational m (true, false) + observational m (true, true))
 
+/-- If `X` causes `Y`, then `Y` is true with probability 3/4 given that `X` is observed to be
+true. -/
 theorem observed_forward_mass : observedYGivenX forward = fraction 3 4 := by
   rw [observedYGivenX, forward_observational, forward_observational]
   simp only [Bool.true_eq_false, ite_false, ite_true, fraction, Nat.cast_ofNat, Nat.cast_one]

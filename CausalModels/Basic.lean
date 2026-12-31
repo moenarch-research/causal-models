@@ -69,10 +69,12 @@ def Solution (values : V → A) : Prop :=
 def solve : V → A :=
   m.acyclic.fix (fun v previous => m.equation v u (fun p => previous p.val p.property))
 
+/-- The values that `solve` computes satisfy all equations. -/
 theorem solution_solve : m.Solution u (m.solve u) :=
   fun _ => WellFounded.fix_eq _ _ _
 
 variable {m u} in
+/-- Every solution is the one that `solve` computes. -/
 theorem Solution.eq_solve {values : V → A} (h : m.Solution u values) : values = m.solve u := by
   funext v
   induction v using m.acyclic.induction with
@@ -90,6 +92,7 @@ the new equations ignore the parents. -/
 def intervene : Model V U A :=
   { m with equation := fun v u parents => (s v).getD (m.equation v u parents) }
 
+/-- The intervention that sets nothing does not change the model. -/
 @[simp]
 theorem intervene_none : m.intervene (fun _ => none) = m := rfl
 
@@ -109,9 +112,12 @@ theorem response_none : m.response u (fun _ => none) = m.solve u := rfl
 
 variable {s} {v : V}
 
+/-- After an intervention a variable that is set has the value that it was set to. -/
 theorem response_forced {a : A} (h : s v = some a) : m.response u s v = a :=
   ((m.intervene s).solution_solve u v).trans (by simp [intervene, h])
 
+/-- After an intervention a variable that is not set still obeys its equation, applied to the new
+values of its parents. -/
 theorem response_unforced (h : s v = none) :
     m.response u s v = m.equation v u (fun p => m.response u s p.val) :=
   ((m.intervene s).solution_solve u v).trans (by simp [intervene, h, response])
