@@ -46,6 +46,7 @@ noncomputable def rangeFactor (observe : M → O) (target : M → T)
     (h : Identifies observe target) : Set.range observe → T :=
   quotientFactor observe target h ∘ (Setoid.quotientKerEquivRange observe).symm
 
+/-- At the observation of a model `rangeFactor` has the target value of the model. -/
 theorem rangeFactor_apply (observe : M → O) (target : M → T)
     (h : Identifies observe target) (m : M) :
     rangeFactor observe target h ⟨observe m, ⟨m, rfl⟩⟩ = target m := by
@@ -123,6 +124,7 @@ theorem identifiedSet_restrict {observe : M → O} {target : M → T} {p : Set M
   rintro _ ⟨m, hm, rfl⟩
   exact ⟨m.val, hm, rfl⟩
 
+/-- A target that is identified in a class of models is identified in every subclass. -/
 theorem Identifies.restrict {observe : M → O} {target : M → T}
     (h : Identifies observe target) (p : Set M) :
     Identifies (fun m : p => observe m.val) (fun m => target m.val) :=
